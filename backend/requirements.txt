@@ -1,0 +1,9 @@
+Django>=6.0,<6.2
+channels>=4.3,<5
+channels-redis>=4.3,<5
+daphne>=4.2,<5
+psycopg[binary]>=3.2,<4
+redis>=5,<8
+dj-database-url>=3,<4
+whitenoise>=6.9,<7
+Pillow>=11

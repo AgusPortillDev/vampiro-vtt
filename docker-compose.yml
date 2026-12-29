@@ -1,0 +1,26 @@
+# docker compose up -d --build   →   http://localhost:8000
+services:
+  mesa:
+    build: .
+    restart: unless-stopped
+    ports: ["${PUERTO:-8000}:8000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Copia .env.example como .env y pon una clave}
+      HOST_PUBLICO: ${HOST_PUBLICO:-localhost}
+      HTTPS: ${HTTPS:-0}
+      DATABASE_URL: postgres://vitae:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}@postgres:5432/vitae
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_USER: vitae, POSTGRES_DB: vitae, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: ["datos:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U vitae"], interval: 3s, retries: 20}
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+volumes:
+  datos:

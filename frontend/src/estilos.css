@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@fontsource-variable/grenze-gotisch/index.css";
+@import "@fontsource/alegreya-sans/latin-400.css";
+@import "@fontsource/alegreya-sans/latin-400-italic.css";
+@import "@fontsource/alegreya-sans/latin-500.css";
+@import "@fontsource/alegreya-sans/latin-700.css";
+@import "@fontsource/alegreya-sans/latin-800.css";
+
+/* Mesa oscura, papeles claros: el tablero es la noche; cartas y hojas son hueso. */
+@theme {
+  --font-sans: "Alegreya Sans", system-ui, sans-serif;
+  --font-titulo: "Grenze Gotisch Variable", "Alegreya Sans", serif;
+  --color-noche: #101218;
+  --color-noche-2: #191c25;
+  --color-noche-3: #262a36;
+  --color-hueso: #ece6da;
+  --color-hueso-2: #ddd5c5;
+  --color-hueso-3: #c3b9a5;
+  --color-tinta: #221c1e;
+  --color-tinta-2: #5d5350;
+  --color-niebla: #a9adba;
+  --color-sangre: #b01c34;
+  --color-sangre-2: #e4566b;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-noche text-hueso font-sans text-[16px] leading-snug antialiased; overscroll-behavior: none; font-feature-settings: "lnum"; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  :focus-visible { outline: 2px solid var(--color-sangre-2); outline-offset: 2px; }
+  input, select, textarea { font-size: 16px; }
+  h1, h2, h3 { text-wrap: balance; }
+  summary { cursor: pointer; }
+}
+
+@utility boton {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-3.5 py-1.5 font-bold transition-colors;
+}
+
+@layer components {
+  .boton-sangre { @apply boton bg-sangre text-white hover:bg-[#c92742]; }
+  .boton-noche { @apply boton bg-noche-3 text-hueso hover:bg-[#343948]; }
+  .boton-papel { @apply boton border border-hueso-3 bg-transparent text-tinta hover:bg-hueso-2; }
+  .campo { @apply min-h-10 w-full rounded-md border border-hueso-3 bg-white/60 px-2.5 py-1.5 text-tinta placeholder:text-tinta-2/70; }
+  .etiqueta { @apply mb-1 block text-sm font-bold text-tinta-2; }
+  .papel { @apply bg-hueso text-tinta; }
+}
+
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
+
+@keyframes caer { from { transform: translateY(-14px) rotate(-14deg); opacity: 0; } }
+.dado { animation: caer .28s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
